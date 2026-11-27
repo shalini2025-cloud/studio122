@@ -1,0 +1,605 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDIO | Creative Production</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #101010;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #d6ad72;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #d6ad72;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.7)),
+    url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85')
+    center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 120px 10%;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 7vw, 85px);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #d6ad72;
+}
+
+.hero p {
+    color: #ddd;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 550px;
+    margin-bottom: 35px;
+}
+
+.tag {
+    color: #d6ad72;
+    letter-spacing: 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.btn {
+    display: inline-block;
+    background: #d6ad72;
+    color: #111;
+    padding: 16px 32px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* COMMON SECTION */
+
+section {
+    padding: 100px 9%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    margin-top: 15px;
+}
+
+.section-heading p {
+    color: #999;
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    margin: 20px 0;
+}
+
+.about p {
+    color: #aaa;
+    line-height: 2;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* SERVICES */
+
+.services {
+    background: #181818;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.service-card {
+    background: #222;
+    padding: 40px 30px;
+    border-bottom: 3px solid transparent;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: #d6ad72;
+}
+
+.service-card .number {
+    color: #d6ad72;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.service-card h3 {
+    font-size: 19px;
+    margin: 25px 0 15px;
+}
+
+.service-card p {
+    color: #aaa;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+/* PORTFOLIO */
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.portfolio-item {
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.1);
+}
+
+.portfolio-item h3 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 20px;
+    background: linear-gradient(transparent,rgba(0,0,0,.9));
+    font-size: 17px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: #181818;
+    text-align: center;
+}
+
+.contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    margin: 20px 0;
+}
+
+.contact p {
+    color: #aaa;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+.contact-details {
+    margin: 25px 0;
+    color: #d6ad72;
+    line-height: 2.3;
+}
+
+/* FOOTER */
+
+footer {
+    background: #080808;
+    padding: 35px 8%;
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+}
+
+footer span {
+    color: #d6ad72;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #25d366;
+    color: white;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    z-index: 999;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 18px 6%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #181818;
+        flex-direction: column;
+        padding: 25px;
+        gap: 25px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .hero {
+        padding: 120px 7%;
+    }
+
+    section {
+        padding: 75px 7%;
+    }
+
+    .section-heading h2,
+    .about h2,
+    .contact h2 {
+        font-size: 34px;
+    }
+
+    .service-grid,
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-item {
+        height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="logo">STUDIO.</div>
+
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">
+        ☰
+    </button>
+
+    <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#services" onclick="closeMenu()">Services</a>
+        <a href="#portfolio" onclick="closeMenu()">Portfolio</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">Welcome to Our Creative World</div>
+
+        <h1>We Create <span>Visual</span> Stories.</h1>
+
+        <p>
+            We transform creative ideas into extraordinary visual experiences.
+            Discover our world of photography, filmmaking, video production
+            and creative design.
+        </p>
+
+        <a href="#portfolio" class="btn">EXPLORE OUR WORK</a>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+    <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1000&q=80"
+             alt="Creative studio workspace">
+
+        <div>
+            <div class="tag">Who We Are</div>
+
+            <h2>Creativity Meets Excellence</h2>
+
+            <p>
+                Welcome to STUDIO, a creative space where imagination
+                meets technology. We specialize in creating memorable
+                visual experiences through professional photography,
+                video production and digital creativity.
+            </p>
+
+            <p>
+                Our mission is to bring your vision to life with quality,
+                innovation and passion.
+            </p>
+
+            <a href="#contact" class="btn">CONTACT US</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+
+<section class="services" id="services">
+
+    <div class="section-heading">
+        <div class="tag">What We Do</div>
+        <h2>Our Services</h2>
+        <p>Professional creative solutions for every occasion.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div class="number">01</div>
+            <h3>Photography</h3>
+            <p>Professional portraits, events, product photography and creative shoots.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="number">02</div>
+            <h3>Video Production</h3>
+            <p>Creative video production for brands, businesses and special events.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="number">03</div>
+            <h3>Video Editing</h3>
+            <p>Professional editing, transitions, color grading and visual effects.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="number">04</div>
+            <h3>Film Making</h3>
+            <p>Storytelling, cinematic production and creative film development.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="number">05</div>
+            <h3>Graphic Design</h3>
+            <p>Creative branding, posters, advertisements and digital graphics.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="number">06</div>
+            <h3>Creative Projects</h3>
+            <p>Customized multimedia solutions designed around your ideas.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PORTFOLIO SECTION -->
+
+<section id="portfolio">
+
+    <div class="section-heading">
+        <div class="tag">Our Recent Work</div>
+        <h2>Creative Portfolio</h2>
+        <p>A collection of our creativity and imagination.</p>
+    </div>
+
+    <div class="portfolio-grid">
+
+        <div class="portfolio-item">
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80" alt="Photography">
+            <h3>Photography</h3>
+        </div>
+
+        <div class="portfolio-item">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80" alt="Film production">
+            <h3>Film Production</h3>
+        </div>
+
+        <div class="portfolio-item">
+            <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=800&q=80" alt="Video production">
+            <h3>Video Production</h3>
+        </div>
+
+        <div class="portfolio-item">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Music">
+            <h3>Creative Media</h3>
+        </div>
+
+        <div class="portfolio-item">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="Creative team">
+            <h3>Creative Projects</h3>
+        </div>
+
+        <div class="portfolio-item">
+            <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=800&q=80" alt="Video editing">
+            <h3>Video Editing</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="contact" id="contact">
+
+    <div class="tag">Get In Touch</div>
+
+    <h2>Let's Create Something Amazing</h2>
+
+    <p>
+        Have a project in mind? We would love to hear from you.
+        Contact us and let's make your ideas happen.
+    </p>
+
+    <div class="contact-details">
+        <div>Email: yourstudio@gmail.com</div>
+        <div>Phone: +91 98765 43210</div>
+        <div>Location: Your City, Tamil Nadu</div>
+    </div>
+
+    <a href="mailto:yourstudio@gmail.com" class="btn">
+        SEND AN ENQUIRY
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 <span>STUDIO.</span> All Rights Reserved.</p>
+    <p>Designed with Creativity & Passion.</p>
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+
+<a href="https://wa.me/919876543210"
+   class="whatsapp"
+   target="_blank"
+   rel="noopener"
+   aria-label="Chat on WhatsApp">
+   ☎
+</a>
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navbar").classList.remove("active");
+}
+
+</script>
+
+</body>
+</html>
